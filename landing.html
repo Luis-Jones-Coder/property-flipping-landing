@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Invest in UK property flipping with above-market returns. We acquire, renovate and resell residential properties across England — full transparency, proven track record.">
+    <title>UrbanFlip Capital — UK Property Investment | Buy · Renovate · Sell</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* === RESET & VARIABLES === */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy:       #0A0E1A;
+            --navy-mid:   #131829;
+            --navy-light: #1E2540;
+            --gold:       #C9A84C;
+            --gold-light: #E8C96A;
+            --gold-dark:  #A88730;
+            --gray-400:   #9CA3AF;
+            --gray-600:   #6B7280;
+            --green:      #10B981;
+            --red:        #EF4444;
+            --font-h:     'Playfair Display', serif;
+            --font-b:     'Inter', sans-serif;
+            --radius:     12px;
+            --t:          all 0.3s ease;
+        }
+
+        html  { scroll-behavior: smooth; }
+        body  { font-family: var(--font-b); background: var(--navy); color: #fff; line-height: 1.6; overflow-x: hidden; }
+
+        /* === UTILITIES === */
+        .container  { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section    { padding: 100px 0; }
+        .tc         { text-align: center; }
+
+        .label {
+            display: inline-block;
+            font-size: .75rem; font-weight: 600; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+        }
+
+        .title {
+            font-family: var(--font-h);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700; line-height: 1.2; margin-bottom: 20px;
+        }
+
+        .subtitle { font-size: 1.05rem; color: var(--gray-400); line-height: 1.8; }
+
+        .divider {
+            width: 60px; height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            border-radius: 2px; margin: 20px 0 40px;
+        }
+        .divider.c { margin: 20px auto 40px; }
+
+        .gold { color: var(--gold); }
+
+        /* === BUTTONS === */
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 15px 34px; border-radius: 8px;
+            font-size: .95rem; font-weight: 700; letter-spacing: .5px;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: var(--t);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--navy);
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(201,168,76,.45); }
+
+        .btn-outline {
+            background: transparent; color: #fff;
+            border: 1px solid rgba(255,255,255,.2);
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* === NAVIGATION === */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 0; transition: var(--t);
+        }
+        .nav.scrolled {
+            background: rgba(10,14,26,.96); backdrop-filter: blur(20px);
+            padding: 14px 0; border-bottom: 1px solid rgba(201,168,76,.2);
+        }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-family: var(--font-h); font-size: 1.5rem; font-weight: 700; color: #fff; text-decoration: none; }
+        .logo span { color: var(--gold); }
+
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { color: var(--gray-400); text-decoration: none; font-size: .9rem; font-weight: 500; transition: var(--t); }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--navy) !important; padding: 9px 22px; border-radius: 6px; font-weight: 600 !important;
+        }
+        .nav-cta:hover { box-shadow: 0 8px 25px rgba(201,168,76,.4); }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: var(--t); }
+
+        /* === HERO === */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding-top: 80px; position: relative; overflow: hidden;
+        }
+        .hero-grid-bg {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(201,168,76,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201,168,76,.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-glow {
+            position: absolute; top: -15%; right: -8%;
+            width: 600px; height: 600px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,168,76,.08) 0%, transparent 70%);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.3);
+            padding: 8px 16px; border-radius: 50px;
+            font-size: .8rem; font-weight: 500; color: var(--gold);
+            letter-spacing: 1px; text-transform: uppercase; margin-bottom: 32px;
+        }
+        .hero-badge::before {
+            content: ''; width: 8px; height: 8px;
+            background: var(--gold); border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity:1; transform:scale(1); }
+            50%      { opacity:.5; transform:scale(.8); }
+        }
+
+        .hero-title {
+            font-family: var(--font-h);
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 700; line-height: 1.1;
+            letter-spacing: -1px; margin-bottom: 28px;
+        }
+        .hero-title .gold-line { color: var(--gold); display: block; }
+
+        .hero-sub { font-size: clamp(1rem,2vw,1.15rem); color: var(--gray-400); max-width: 580px; margin-bottom: 48px; }
+
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        .hero-stats {
+            display: flex; gap: 48px; flex-wrap: wrap;
+            margin-top: 72px; padding-top: 48px;
+            border-top: 1px solid rgba(255,255,255,.08);
+        }
+        .stat-num { font-family: var(--font-h); font-size: 2.2rem; font-weight: 700; color: var(--gold); }
+        .stat-lbl { font-size: .83rem; color: var(--gray-400); margin-top: 4px; }
+
+        /* === HOW IT WORKS === */
+        .how { background: var(--navy-mid); }
+
+        .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 60px; }
+
+        .step {
+            background: var(--navy-light); padding: 48px 36px;
+            transition: var(--t);
+        }
+        .step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+        .step:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+        .step:hover { background: rgba(201,168,76,.05); transform: translateY(-4px); }
+
+        .step-num {
+            font-family: var(--font-h); font-size: 4rem; font-weight: 700;
+            color: rgba(201,168,76,.15); line-height: 1; margin-bottom: 20px;
+        }
+        .step-icon {
+            width: 54px; height: 54px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 24px;
+        }
+        .step h3 { font-family: var(--font-h); font-size: 1.35rem; font-weight: 600; margin-bottom: 12px; }
+        .step p  { color: var(--gray-400); font-size: .93rem; line-height: 1.75; }
+
+        /* === WHY US === */
+        .why { background: var(--navy); }
+
+        .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px; }
+
+        .bullets { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+        .bullet  { display: flex; gap: 16px; align-items: flex-start; }
+        .bullet-icon {
+            width: 40px; height: 40px; flex-shrink: 0;
+            background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.3);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+        .bullet-text strong { display: block; font-weight: 600; margin-bottom: 4px; }
+        .bullet-text p       { font-size: .88rem; color: var(--gray-400); line-height: 1.6; }
+
+        .metrics-panel {
+            background: var(--navy-light); border-radius: var(--radius);
+            padding: 40px; border: 1px solid rgba(201,168,76,.15);
+        }
+        .metric { padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+        .metric:last-child { border-bottom: none; padding-bottom: 0; }
+        .metric:first-child { padding-top: 0; }
+        .metric-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .metric-lbl { font-size: .88rem; color: var(--gray-400); }
+        .metric-val { font-family: var(--font-h); font-size: 1.25rem; font-weight: 600; color: var(--gold); }
+        .bar { height: 4px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); border-radius: 2px; }
+
+        .disclaimer-box {
+            margin-top: 28px; padding: 18px;
+            background: rgba(201,168,76,.06); border: 1px solid rgba(201,168,76,.2);
+            border-radius: 8px; font-size: .8rem; color: var(--gray-400); line-height: 1.6;
+        }
+
+        /* === PROJECTS === */
+        .projects { background: var(--navy-mid); }
+
+        .proj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 60px; }
+
+        .proj-card {
+            background: var(--navy-light); border-radius: var(--radius);
+            overflow: hidden; border: 1px solid rgba(255,255,255,.05);
+            transition: var(--t);
+        }
+        .proj-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(201,168,76,.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,.3);
+        }
+        .proj-img {
+            height: 200px; position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .pi-1 { background: linear-gradient(135deg,#1a2035,#0d1525); }
+        .pi-2 { background: linear-gradient(135deg,#1a1f2e,#0f1420); }
+        .pi-3 { background: linear-gradient(135deg,#151d30,#0a1020); }
+        .proj-img-icon { font-size: 4rem; opacity: .3; }
+        .proj-badge {
+            position: absolute; top: 16px; left: 16px;
+            padding: 4px 12px; border-radius: 50px;
+            font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+        }
+        .badge-sold   { background: rgba(16,185,129,.9); color: #fff; }
+        .badge-active { background: rgba(201,168,76,.9); color: var(--navy); }
+
+        .proj-body { padding: 28px; }
+        .proj-loc  { font-size: .78rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+        .proj-name { font-family: var(--font-h); font-size: 1.15rem; font-weight: 600; margin-bottom: 16px; }
+
+        .proj-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .ps { background: rgba(255,255,255,.04); padding: 11px; border-radius: 8px; }
+        .ps-lbl { font-size: .72rem; color: var(--gray-400); margin-bottom: 3px; }
+        .ps-val { font-weight: 600; font-size: .9rem; }
+        .ps-val.g { color: var(--gold); }
+        .ps-val.gr { color: var(--green); }
+
+        /* === INVESTMENT MODEL === */
+        .invest { background: var(--navy); }
+
+        .inv-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 60px; }
+
+        .inv-card {
+            background: var(--navy-light); border-radius: var(--radius);
+            padding: 40px 32px; border: 1px solid rgba(255,255,255,.06);
+            transition: var(--t); position: relative; overflow: hidden;
+        }
+        .inv-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,.4); }
+        .inv-card.featured {
+            border-color: var(--gold);
+            background: linear-gradient(135deg,rgba(201,168,76,.05),var(--navy-light));
+        }
+        .inv-card.featured::before {
+            content: 'MOST POPULAR'; position: absolute;
+            top: 20px; right: -30px;
+            background: var(--gold); color: var(--navy);
+            font-size: .62rem; font-weight: 700; letter-spacing: 1.5px;
+            padding: 6px 40px; transform: rotate(45deg);
+        }
+        .inv-tier   { font-size: .72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+        .inv-amount { font-family: var(--font-h); font-size: 1.8rem; font-weight: 700; margin-bottom: 6px; }
+        .inv-return { color: var(--green); font-size: .95rem; font-weight: 500; margin-bottom: 30px; }
+        .inv-features { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+        .inv-features li { display: flex; gap: 10px; font-size: .88rem; color: var(--gray-400); }
+        .inv-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+        /* === FORM === */
+        .form-sec { background: var(--navy-mid); position: relative; overflow: hidden; }
+        .form-sec::before {
+            content: ''; position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%,-50%);
+            width: 800px; height: 800px; border-radius: 50%;
+            background: radial-gradient(circle,rgba(201,168,76,.06) 0%,transparent 70%);
+        }
+
+        .form-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+
+        .form-info-pts { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+        .form-pt { display: flex; gap: 10px; align-items: center; font-size: .93rem; color: var(--gray-400); }
+        .form-pt::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+        .contact-box {
+            margin-top: 40px; padding: 22px;
+            border: 1px solid rgba(201,168,76,.2); border-radius: var(--radius);
+            background: rgba(201,168,76,.04); font-size: .88rem; color: var(--gray-400); line-height: 1.8;
+        }
+
+        /* The form card */
+        .form-card {
+            background: var(--navy-light); border-radius: 16px;
+            padding: 48px 40px; border: 1px solid rgba(201,168,76,.15);
+        }
+        .form-card-title { font-family: var(--font-h); font-size: 1.55rem; font-weight: 600; margin-bottom: 6px; }
+        .form-card-sub   { font-size: .88rem; color: var(--gray-400); margin-bottom: 30px; }
+
+        .f-group { margin-bottom: 18px; }
+        .f-label { display: block; font-size: .82rem; font-weight: 500; color: var(--gray-400); margin-bottom: 7px; }
+        .f-ctrl {
+            width: 100%;
+            background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+            border-radius: 8px; padding: 13px 17px;
+            color: #fff; font-family: var(--font-b); font-size: .93rem;
+            outline: none; transition: var(--t); -webkit-appearance: none;
+        }
+        .f-ctrl::placeholder { color: rgba(255,255,255,.2); }
+        .f-ctrl:focus { border-color: var(--gold); background: rgba(201,168,76,.04); box-shadow: 0 0 0 3px rgba(201,168,76,.1); }
+        .f-ctrl.err { border-color: var(--red); }
+        select.f-ctrl option { background: var(--navy-light); }
+        textarea.f-ctrl { resize: vertical; min-height: 95px; }
+
+        .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        .err-msg { display: none; font-size: .78rem; color: var(--red); margin-top: 5px; }
+        .err-msg.show { display: block; }
+
+        .btn-submit { width: 100%; justify-content: center; margin-top: 6px; font-size: 1rem; padding: 17px; }
+
+        .form-legal { text-align: center; font-size: .76rem; color: var(--gray-600); margin-top: 14px; line-height: 1.5; }
+        .form-legal a { color: var(--gold); text-decoration: none; }
+
+        .success { display: none; text-align: center; padding: 40px 10px; }
+        .success.show { display: block; }
+        .success-ico { font-size: 3rem; margin-bottom: 14px; }
+        .success h3  { font-family: var(--font-h); font-size: 1.45rem; color: var(--gold); margin-bottom: 8px; }
+        .success p   { color: var(--gray-400); font-size: .93rem; }
+
+        /* === FOOTER === */
+        footer {
+            background: #060810; padding: 60px 0 30px;
+            border-top: 1px solid rgba(201,168,76,.1);
+        }
+        .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
+        .foot-logo { font-family: var(--font-h); font-size: 1.6rem; font-weight: 700; margin-bottom: 14px; }
+        .foot-logo span { color: var(--gold); }
+        .foot-tag  { color: var(--gray-600); font-size: .88rem; line-height: 1.7; max-width: 290px; margin-bottom: 22px; }
+        .foot-contact { display: flex; gap: 10px; align-items: center; font-size: .88rem; color: var(--gray-400); margin-bottom: 9px; }
+        .foot-contact span:first-child { color: var(--gold); }
+        .foot-h  { font-weight: 600; font-size: .85rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 22px; }
+        .foot-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+        .foot-links a { color: var(--gray-600); text-decoration: none; font-size: .88rem; transition: var(--t); }
+        .foot-links a:hover { color: var(--gold); }
+        .foot-bottom {
+            padding-top: 28px; border-top: 1px solid rgba(255,255,255,.05);
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 14px;
+        }
+        .foot-copy  { font-size: .8rem; color: var(--gray-600); }
+        .foot-legal { display: flex; gap: 20px; }
+        .foot-legal a { font-size: .8rem; color: var(--gray-600); text-decoration: none; transition: var(--t); }
+        .foot-legal a:hover { color: var(--gold); }
+
+        /* === SCROLL ANIMATIONS === */
+        .fi { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+        .fi.visible { opacity: 1; transform: translateY(0); }
+        .fi-d1 { transition-delay: .1s; }
+        .fi-d2 { transition-delay: .2s; }
+        .fi-d3 { transition-delay: .3s; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1024px) {
+            .steps         { grid-template-columns: 1fr; }
+            .step:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+            .step:last-child  { border-radius: 0 0 var(--radius) var(--radius); }
+            .why-grid      { grid-template-columns: 1fr; gap: 40px; }
+            .proj-grid     { grid-template-columns: 1fr 1fr; }
+            .inv-grid      { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; }
+            .form-wrap     { grid-template-columns: 1fr; gap: 40px; }
+            .foot-grid     { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 70px 0; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(10,14,26,.98);
+                padding: 24px; gap: 18px;
+                border-bottom: 1px solid rgba(201,168,76,.2);
+            }
+            .hero-title { font-size: 2.5rem; }
+            .hero-stats { gap: 20px; }
+            .proj-grid  { grid-template-columns: 1fr; }
+            .f-row      { grid-template-columns: 1fr; }
+            .foot-grid  { grid-template-columns: 1fr; gap: 30px; }
+            .foot-bottom { flex-direction: column; text-align: center; }
+            .form-card  { padding: 30px 22px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-actions { flex-direction: column; }
+            .btn { justify-content: center; }
+            .hero-stats { flex-direction: column; gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ======== NAV ======== -->
+<nav class="nav" id="nav">
+    <div class="container">
+        <div class="nav-inner">
+            <a href="#" class="logo">Urban<span>Flip</span> Capital</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#model">Model</a></li>
+                <li><a href="#contact" class="nav-cta">Invest Now</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ======== HERO ======== -->
+<section class="hero" id="home">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">UK Property Investment · Buy · Renovate · Sell</div>
+
+            <h1 class="hero-title">
+                Your Capital Working
+                <span class="gold-line">in the UK Property</span>
+                Market
+            </h1>
+
+            <p class="hero-sub">
+                We source undervalued residential properties across England, refurbish them
+                to a high standard and sell — delivering strong, reliable returns for our
+                investors. Complete transparency from exchange to completion.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-gold">
+                    Start Investing
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#how-it-works" class="btn btn-outline">
+                    Explore Our Model
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div><div class="stat-num">+18%</div><div class="stat-lbl">Average net return</div></div>
+                <div><div class="stat-num">23</div><div class="stat-lbl">Completed projects</div></div>
+                <div><div class="stat-num">£3.8M</div><div class="stat-lbl">Capital deployed to date</div></div>
+                <div><div class="stat-num">8 mo</div><div class="stat-lbl">Average cycle duration</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== HOW IT WORKS ======== -->
+<section class="section how" id="how-it-works">
+    <div class="container">
+        <div class="tc fi">
+            <span class="label">The Process</span>
+            <h2 class="title">How Property<br>Flipping Works</h2>
+            <div class="divider c"></div>
+            <p class="subtitle" style="max-width:580px;margin:0 auto;">
+                A three-phase model designed to maximise profitability and
+                minimise risk at every stage of the cycle.
+            </p>
+        </div>
+
+        <div class="steps" style="margin-top:60px;">
+            <div class="step fi fi-d1">
+                <div class="step-num">01</div>
+                <div class="step-icon">🔍</div>
+                <h3>We Source<br>the Deal</h3>
+                <p>We target off-market and below-market-value (BMV) residential properties across England — focusing on regeneration areas, motivated sellers and auction lots. Every acquisition is stress-tested against current Rightmove comparables and local sold prices before a single offer is made.</p>
+            </div>
+            <div class="step fi fi-d2">
+                <div class="step-num">02</div>
+                <div class="step-icon">🏗️</div>
+                <h3>We Refurbish<br>to Market Standard</h3>
+                <p>Our in-house project management team oversees full refurbishments — from structural works and rewiring to kitchen, bathroom and EPC upgrades. Every pound spent on works is benchmarked to deliver a minimum 3x uplift, with all contractors vetted and insured.</p>
+            </div>
+            <div class="step fi fi-d3">
+                <div class="step-num">03</div>
+                <div class="step-icon">💰</div>
+                <h3>We Sell and<br>Return Profits</h3>
+                <p>Once the property completes with the buyer's solicitor, all net profits are distributed to investors in proportion to their stake. A full financial statement — covering purchase costs, SDLT, refurb spend, agent fees and net proceeds — is provided at closing.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== WHY US ======== -->
+<section class="section why" id="why-us">
+    <div class="container">
+        <div class="why-grid">
+            <!-- Bullets -->
+            <div class="fi">
+                <span class="label">Our Advantages</span>
+                <h2 class="title">Why Invest<br>with UrbanFlip Capital</h2>
+                <div class="divider"></div>
+                <ul class="bullets">
+                    <li class="bullet">
+                        <div class="bullet-icon">🛡️</div>
+                        <div class="bullet-text">
+                            <strong>Secured against a physical UK property</strong>
+                            <p>Your capital is deployed into a Land Registry-registered residential asset — not stocks, bonds or speculative instruments.</p>
+                        </div>
+                    </li>
+                    <li class="bullet">
+                        <div class="bullet-icon">📊</div>
+                        <div class="bullet-text">
+                            <strong>Full transparency on every deal</strong>
+                            <p>You receive regular progress updates, solicitor-verified documentation, real spend breakdowns and a final closing statement on every project.</p>
+                        </div>
+                    </li>
+                    <li class="bullet">
+                        <div class="bullet-icon">⚡</div>
+                        <div class="bullet-text">
+                            <strong>Short cycles — capital returned in months, not years</strong>
+                            <p>Typical projects complete in 6 to 10 months. Your money isn't tied up for years, giving you the flexibility to reinvest across multiple cycles.</p>
+                        </div>
+                    </li>
+                    <li class="bullet">
+                        <div class="bullet-icon">🧠</div>
+                        <div class="bullet-text">
+                            <strong>Deep knowledge of the English property market</strong>
+                            <p>From Permitted Development Rights and EPC requirements to SDLT optimisation — our team navigates the UK regulatory landscape so you don't have to.</p>
+                        </div>
+                    </li>
+                    <li class="bullet">
+                        <div class="bullet-icon">📋</div>
+                        <div class="bullet-text">
+                            <strong>Proper legal structure via UK solicitors</strong>
+                            <p>Every investor relationship is governed by a legally drafted joint venture or loan agreement, prepared by our retained property solicitors and Companies House-registered entity.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Metrics panel -->
+            <div class="fi fi-d2">
+                <div class="metrics-panel">
+                    <span class="label">Historical Performance</span>
+                    <p style="color:var(--gray-400);font-size:.82rem;margin-top:6px;margin-bottom:28px;">Based on closed projects 2021–2024</p>
+
+                    <div class="metric">
+                        <div class="metric-row"><span class="metric-lbl">Average Net Return</span><span class="metric-val">18.4%</span></div>
+                        <div class="bar"><div class="bar-fill" style="width:73%"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-row"><span class="metric-lbl">Projects with Positive Return</span><span class="metric-val">100%</span></div>
+                        <div class="bar"><div class="bar-fill" style="width:100%"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-row"><span class="metric-lbl">Average Time to Sale</span><span class="metric-val">47 days</span></div>
+                        <div class="bar"><div class="bar-fill" style="width:55%"></div></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-row"><span class="metric-lbl">Investor Satisfaction</span><span class="metric-val">9.6 / 10</span></div>
+                        <div class="bar"><div class="bar-fill" style="width:96%"></div></div>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <strong style="color:var(--gold);">Note:</strong> Past performance does not guarantee future results. All investments carry risk. Please review full legal documentation before committing capital.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== PROJECTS ======== -->
+<section class="section projects" id="projects">
+    <div class="container">
+        <div class="tc fi">
+            <span class="label">Track Record</span>
+            <h2 class="title">Completed Projects</h2>
+            <div class="divider c"></div>
+            <p class="subtitle" style="max-width:560px;margin:0 auto;">
+                A representative selection of deals successfully closed by our team.
+            </p>
+        </div>
+
+        <div class="proj-grid">
+            <!-- Project 1 -->
+            <div class="proj-card fi fi-d1">
+                <div class="proj-img pi-1">
+                    <div class="proj-img-icon">🏢</div>
+                    <span class="proj-badge badge-sold">Sold</span>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-loc">London · Hackney</div>
+                    <h3 class="proj-name">Victorian Terraced House — 3 Bed</h3>
+                    <div class="proj-stats">
+                        <div class="ps"><div class="ps-lbl">Purchase price</div><div class="ps-val">£385,000</div></div>
+                        <div class="ps"><div class="ps-lbl">Sale price</div><div class="ps-val g">£530,000</div></div>
+                        <div class="ps"><div class="ps-lbl">Net return</div><div class="ps-val gr">+21.4%</div></div>
+                        <div class="ps"><div class="ps-lbl">Duration</div><div class="ps-val">9 months</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="proj-card fi fi-d2">
+                <div class="proj-img pi-2">
+                    <div class="proj-img-icon">🏠</div>
+                    <span class="proj-badge badge-sold">Sold</span>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-loc">Manchester · Ancoats</div>
+                    <h3 class="proj-name">Ex-Council Flat Conversion — 2 Bed</h3>
+                    <div class="proj-stats">
+                        <div class="ps"><div class="ps-lbl">Purchase price</div><div class="ps-val">£142,000</div></div>
+                        <div class="ps"><div class="ps-lbl">Sale price</div><div class="ps-val g">£195,000</div></div>
+                        <div class="ps"><div class="ps-lbl">Net return</div><div class="ps-val gr">+20.1%</div></div>
+                        <div class="ps"><div class="ps-lbl">Duration</div><div class="ps-val">7 months</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="proj-card fi fi-d3">
+                <div class="proj-img pi-3">
+                    <div class="proj-img-icon">🏡</div>
+                    <span class="proj-badge badge-active">For Sale</span>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-loc">Birmingham · Moseley</div>
+                    <h3 class="proj-name">Semi-Detached Refurb — 4 Bed</h3>
+                    <div class="proj-stats">
+                        <div class="ps"><div class="ps-lbl">Purchase price</div><div class="ps-val">£218,000</div></div>
+                        <div class="ps"><div class="ps-lbl">Target price</div><div class="ps-val g">£295,000</div></div>
+                        <div class="ps"><div class="ps-lbl">Est. return</div><div class="ps-val gr">+17.8%</div></div>
+                        <div class="ps"><div class="ps-lbl">Status</div><div class="ps-val g">Active</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== INVESTMENT MODEL ======== -->
+<section class="section invest" id="model">
+    <div class="container">
+        <div class="tc fi">
+            <span class="label">Investment Structure</span>
+            <h2 class="title">Choose Your Level<br>of Participation</h2>
+            <div class="divider c"></div>
+            <p class="subtitle" style="max-width:560px;margin:0 auto;">
+                Different entry tiers tailored to each investor profile,
+                all with the same guarantees of transparency and professional management.
+            </p>
+        </div>
+
+        <div class="inv-grid">
+            <div class="inv-card fi fi-d1">
+                <div class="inv-tier">Entry Investor</div>
+                <div class="inv-amount">£25,000 – £75,000</div>
+                <div class="inv-return">Estimated return: 12% – 16% net</div>
+                <ul class="inv-features">
+                    <li>Participation in 1 UK project per cycle</li>
+                    <li>Monthly progress report</li>
+                    <li>Solicitor-drafted JV or loan agreement</li>
+                    <li>Basic capital gains tax guidance</li>
+                    <li>Closing call &amp; final statement</li>
+                </ul>
+            </div>
+
+            <div class="inv-card featured fi fi-d2">
+                <div class="inv-tier">Strategic Investor</div>
+                <div class="inv-amount">£75,000 – £200,000</div>
+                <div class="inv-return">Estimated return: 16% – 22% net</div>
+                <ul class="inv-features">
+                    <li>Participation across multiple projects</li>
+                    <li>Priority access to new deal flow</li>
+                    <li>Detailed fortnightly reporting</li>
+                    <li>Dedicated relationship manager</li>
+                    <li>Full due diligence pack (survey, searches)</li>
+                    <li>CGT &amp; SDLT optimisation advisory</li>
+                    <li>Invitations to site visits</li>
+                </ul>
+            </div>
+
+            <div class="inv-card fi fi-d3">
+                <div class="inv-tier">Premium Investor</div>
+                <div class="inv-amount">£200,000+</div>
+                <div class="inv-return">Estimated return: 20% – 28% net</div>
+                <ul class="inv-features">
+                    <li>Co-developer on selected projects</li>
+                    <li>First charge or enhanced security options</li>
+                    <li>Bespoke SPV / Ltd company structuring</li>
+                    <li>Access to off-market auction lots</li>
+                    <li>Input on acquisitions &amp; exit strategy</li>
+                    <li>Real-time dashboard &amp; custom reporting</li>
+                    <li>Exclusive deal-flow network access</li>
+                </ul>
+            </div>
+        </div>
+
+        <p class="tc fi" style="margin-top:36px;font-size:.8rem;color:var(--gray-600);max-width:680px;margin-left:auto;margin-right:auto;line-height:1.7;">
+            Returns shown are estimates based on historical UK project performance and do not constitute a guarantee of future profit. Property investment carries risk and your capital may be at risk. We recommend seeking independent financial and legal advice before committing funds.
+        </p>
+    </div>
+</section>
+
+<!-- ======== CONTACT FORM ======== -->
+<section class="section form-sec" id="contact">
+    <div class="container">
+        <div class="form-wrap">
+            <!-- Info -->
+            <div class="fi">
+                <span class="label">Next Step</span>
+                <h2 class="title">Let's Talk About<br>Your <span class="gold">Investment</span></h2>
+                <div class="divider"></div>
+                <p style="color:var(--gray-400);line-height:1.8;font-size:.93rem;">
+                    Fill in the form and one of our UK investment team will be in touch
+                    within 24 hours to walk you through our current deal pipeline
+                    and how your capital can be put to work.
+                </p>
+                <div class="form-info-pts">
+                    <div class="form-pt">No commitment required at the initial call</div>
+                    <div class="form-pt">100% confidential — governed by NDA on request</div>
+                    <div class="form-pt">Access to full deal pack: survey, searches, financials</div>
+                    <div class="form-pt">Response guaranteed within one business day</div>
+                    <div class="form-pt">Speak directly with the deal team — no gatekeepers</div>
+                </div>
+                <div class="contact-box">
+                    Prefer to reach us directly?<br>
+                    <strong style="color:var(--gold);">📧 investors@urbanflip.co.uk</strong><br>
+                    <strong style="color:#fff;">📞 +44 20 XXXX XXXX</strong>
+                </div>
+            </div>
+
+            <!-- Form card -->
+            <div class="fi fi-d2">
+                <div class="form-card">
+                    <h3 class="form-card-title">Request Information</h3>
+                    <p class="form-card-sub">All fields are strictly confidential.</p>
+
+                    <!-- Success state -->
+                    <div class="success" id="success">
+                        <div class="success-ico">✅</div>
+                        <h3>Request Received!</h3>
+                        <p>Thank you for your interest. An advisor will contact you within the next 24 hours.</p>
+                    </div>
+
+                    <!-- Form -->
+                    <form id="form" novalidate>
+                        <div class="f-group">
+                            <label class="f-label" for="fullname">Full Name *</label>
+                            <input type="text" id="fullname" class="f-ctrl" placeholder="e.g. James Robertson" autocomplete="name">
+                            <span class="err-msg" id="e-fullname">Please enter your full name.</span>
+                        </div>
+
+                        <div class="f-row">
+                            <div class="f-group">
+                                <label class="f-label" for="email">Email *</label>
+                                <input type="email" id="email" class="f-ctrl" placeholder="you@email.com" autocomplete="email">
+                                <span class="err-msg" id="e-email">Please enter a valid email address.</span>
+                            </div>
+                            <div class="f-group">
+                                <label class="f-label" for="phone">Phone *</label>
+                                <input type="tel" id="phone" class="f-ctrl" placeholder="+44 7000 000000" autocomplete="tel">
+                                <span class="err-msg" id="e-phone">Please enter a valid phone number.</span>
+                            </div>
+                        </div>
+
+                        <div class="f-group">
+                            <label class="f-label" for="capital">Available Investment Range *</label>
+                            <select id="capital" class="f-ctrl">
+                                <option value="">— Select a range —</option>
+                                <option value="25-50k">£25,000 – £50,000</option>
+                                <option value="50-100k">£50,000 – £100,000</option>
+                                <option value="100-200k">£100,000 – £200,000</option>
+                                <option value="200-500k">£200,000 – £500,000</option>
+                                <option value="500k+">Over £500,000</option>
+                            </select>
+                            <span class="err-msg" id="e-capital">Please select an investment range.</span>
+                        </div>
+
+                        <div class="f-group">
+                            <label class="f-label" for="message">Message (optional)</label>
+                            <textarea id="message" class="f-ctrl" placeholder="Tell us about your investment goals, prior experience, or any questions you have..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-gold btn-submit">
+                            I Want to Invest
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+
+                        <p class="form-legal">
+                            By submitting you agree to our <a href="#">Privacy Policy</a>.
+                            Your information is 100% confidential and will never be shared.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer>
+    <div class="container">
+        <div class="foot-grid">
+            <div>
+                <div class="foot-logo">Urban<span>Flip</span> Capital</div>
+                <p class="foot-tag">UK-based property investment specialists. We acquire, refurbish and resell residential properties across England, delivering above-market returns for private investors.</p>
+                <div class="foot-contact"><span>📧</span><span>investors@urbanflip.co.uk</span></div>
+                <div class="foot-contact"><span>📞</span><span>+44 20 XXXX XXXX</span></div>
+                <div class="foot-contact"><span>📍</span><span>London, United Kingdom</span></div>
+            </div>
+            <div>
+                <div class="foot-h">Navigation</div>
+                <ul class="foot-links">
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#why-us">Why Us</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#model">Investment Model</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="foot-h">Legal</div>
+                <ul class="foot-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Legal Notice</a></li>
+                    <li><a href="#">Terms &amp; Conditions</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Investment Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="foot-bottom">
+            <p class="foot-copy">© 2025 UrbanFlip Capital Ltd · Registered in England &amp; Wales · Companies House No. XXXXXXXX · Capital at risk. This is not a regulated investment product. Past performance is not a reliable indicator of future results. Seek independent financial advice before investing.</p>
+            <div class="foot-legal">
+                <a href="#">Privacy</a>
+                <a href="#">Legal</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ======== JAVASCRIPT ======== -->
+<script>
+    // Navbar scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Scroll-reveal (IntersectionObserver)
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fi').forEach(el => io.observe(el));
+
+    // Form validation
+    const form    = document.getElementById('form');
+    const success = document.getElementById('success');
+
+    function setErr(id, show) {
+        document.getElementById(id).classList.toggle('err', show);
+        document.getElementById('e-' + id).classList.toggle('show', show);
+    }
+
+    const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRx = /^[\+\d\s\-\(\)]{7,}$/;
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const fullname = document.getElementById('fullname').value.trim();
+        const email    = document.getElementById('email').value.trim();
+        const phone    = document.getElementById('phone').value.trim();
+        const capital  = document.getElementById('capital').value;
+
+        let ok = true;
+
+        if (fullname.length < 3)     { setErr('fullname', true); ok = false; } else setErr('fullname', false);
+        if (!emailRx.test(email))    { setErr('email', true);    ok = false; } else setErr('email', false);
+        if (!phoneRx.test(phone))    { setErr('phone', true);    ok = false; } else setErr('phone', false);
+        if (!capital)                { setErr('capital', true);  ok = false; } else setErr('capital', false);
+
+        if (!ok) return;
+
+        form.style.display = 'none';
+        success.classList.add('show');
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Clear errors on input
+    ['fullname', 'email', 'phone', 'capital'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => setErr(id, false));
+    });
+</script>
+</body>
+</html>

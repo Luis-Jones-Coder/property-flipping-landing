@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branding Paloma — Property Flipping</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink:    #0D0D0D;
+            --gold:   #B8960C;
+            --gold-l: #D4AF37;
+            --cream:  #FAF7F2;
+            --warm:   #F0EBE3;
+            --gray:   #6B6B6B;
+            --light:  #EBEBEB;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.7; }
+
+        /* ── COVER ── */
+        .cover {
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+            background: var(--ink); color: #fff; padding: 60px 24px;
+            position: relative; overflow: hidden;
+        }
+        .cover::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&q=80') center/cover no-repeat;
+            opacity: .12;
+        }
+        .cover-inner { position: relative; z-index: 1; max-width: 800px; }
+        .cover-label { font-size: .72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-l); margin-bottom: 24px; }
+        .cover-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem,8vw,6rem); font-weight: 300; line-height: 1; margin-bottom: 20px; }
+        .cover-title strong { font-weight: 700; color: var(--gold-l); }
+        .cover-sub   { font-size: 1rem; color: rgba(255,255,255,.6); max-width: 500px; margin: 0 auto 40px; }
+        .cover-divider { width: 80px; height: 1px; background: var(--gold-l); margin: 0 auto; }
+
+        /* ── LAYOUT ── */
+        .page { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 80px 0; border-bottom: 1px solid var(--light); }
+        .section:last-child { border-bottom: none; }
+
+        .sec-label { font-size: .68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; margin-bottom: 12px; }
+        .sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,4vw,3rem); font-weight: 600; line-height: 1.2; margin-bottom: 32px; }
+        .sec-intro { font-size: .97rem; color: var(--gray); max-width: 700px; line-height: 1.8; margin-bottom: 48px; }
+
+        /* ── CARDS GRID ── */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; }
+
+        .card {
+            background: #fff; border-radius: 8px;
+            padding: 32px 28px; border: 1px solid var(--light);
+            transition: box-shadow .25s ease;
+        }
+        .card:hover { box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+
+        .card-num  { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 12px; }
+        .card-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+        .card-type { font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+        .card-body { font-size: .88rem; color: var(--gray); line-height: 1.7; }
+
+        /* ── NAMES ── */
+        .names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* ── SLOGANS ── */
+        .slogan-item {
+            display: flex; gap: 20px; align-items: flex-start;
+            padding: 22px 0; border-bottom: 1px solid var(--light);
+        }
+        .slogan-item:last-child { border-bottom: none; }
+        .slogan-n { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--gold); min-width: 40px; }
+        .slogan-text { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; line-height: 1.3; flex: 1; }
+        .slogan-note { font-size: .82rem; color: var(--gray); margin-top: 6px; font-family: 'Inter', sans-serif; font-weight: 400; }
+
+        /* ── BRAND STORY ── */
+        .story-wrap {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+        }
+        .story-img {
+            border-radius: 8px; overflow: hidden; height: 460px;
+            background: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80') center/cover no-repeat;
+            position: relative;
+        }
+        .story-img::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(13,13,13,.4), transparent);
+        }
+        .story-text blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem; font-weight: 300; line-height: 1.5;
+            color: var(--ink); border-left: 3px solid var(--gold);
+            padding-left: 24px; margin: 28px 0;
+        }
+        .story-text p { font-size: .95rem; color: var(--gray); line-height: 1.9; margin-bottom: 16px; }
+
+        /* ── PERSONALITY ── */
+        .attr-card {
+            background: var(--ink); color: #fff;
+            border-radius: 8px; padding: 32px 28px;
+        }
+        .attr-icon { font-size: 2rem; margin-bottom: 14px; }
+        .attr-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; color: var(--gold-l); }
+        .attr-body { font-size: .85rem; color: rgba(255,255,255,.65); line-height: 1.7; }
+
+        /* ── PALETTES ── */
+        .palette { margin-bottom: 40px; }
+        .palette-name { font-weight: 600; font-size: 1rem; margin-bottom: 14px; }
+        .swatches { display: flex; gap: 8px; margin-bottom: 12px; }
+        .swatch {
+            height: 70px; flex: 1; border-radius: 6px;
+            display: flex; align-items: flex-end; padding: 8px;
+            font-size: .7rem; font-weight: 600; letter-spacing: .5px;
+        }
+        .palette-desc { font-size: .85rem; color: var(--gray); }
+
+        /* ── TYPOGRAPHY ── */
+        .typo-pair { background: #fff; border-radius: 8px; padding: 36px; border: 1px solid var(--light); margin-bottom: 20px; }
+        .typo-tag  { font-size: .68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+        .typo-heading-ex { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+        .typo-body-ex    { font-size: .93rem; color: var(--gray); line-height: 1.7; }
+        .typo-meta       { font-size: .78rem; color: var(--light); margin-top: 16px; }
+
+        /* ── LOGO CONCEPTS ── */
+        .logo-card { background: #fff; border-radius: 8px; border: 1px solid var(--light); overflow: hidden; }
+        .logo-visual {
+            height: 180px; display: flex; align-items: center; justify-content: center;
+            background: var(--ink); font-size: 5rem;
+        }
+        .logo-body { padding: 24px; }
+        .logo-name { font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
+        .logo-desc { font-size: .85rem; color: var(--gray); line-height: 1.7; }
+        .logo-why  { margin-top: 12px; font-size: .82rem; color: var(--gold); font-weight: 500; }
+
+        /* ── MESSAGING ── */
+        .msg-block { background: #fff; border-radius: 8px; padding: 32px; border: 1px solid var(--light); margin-bottom: 20px; }
+        .msg-block h4 { font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+        .msg-block p  { font-size: .95rem; color: var(--gray); line-height: 1.8; }
+        .msg-block ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .msg-block ul li { display: flex; gap: 12px; font-size: .93rem; color: var(--gray); }
+        .msg-block ul li::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+        /* ── APPLICATIONS ── */
+        .app-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+        .app-card { background: #fff; border-radius: 8px; border: 1px solid var(--light); overflow: hidden; }
+        .app-img  { height: 160px; overflow: hidden; }
+        .app-img img { width: 100%; height: 100%; object-fit: cover; }
+        .app-body { padding: 20px; }
+        .app-title { font-weight: 600; font-size: .95rem; margin-bottom: 8px; }
+        .app-desc  { font-size: .83rem; color: var(--gray); line-height: 1.6; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .grid-2, .names-grid, .story-wrap, .grid-3, .app-grid { grid-template-columns: 1fr; }
+            .grid-5 { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 580px) {
+            .grid-5 { grid-template-columns: 1fr; }
+            .swatches { flex-wrap: wrap; }
+            .swatch { min-width: 80px; }
+            .slogan-text { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+    <div class="cover-inner">
+        <span class="cover-label">Brand Identity Book · Property Flipping</span>
+        <h1 class="cover-title">Branding<br><strong>Paloma</strong></h1>
+        <p class="cover-sub">Identidad corporativa completa para una marca inmobiliaria de alto rendimiento liderada por visión femenina y precisión estratégica.</p>
+        <div class="cover-divider"></div>
+    </div>
+</div>
+
+<div class="page">
+
+    <!-- ══════════ 1. NAMING ══════════ -->
+    <section class="section" id="naming">
+        <span class="sec-label">01 · Naming</span>
+        <h2 class="sec-title">10 Nombres de Marca<br>Inspirados en Paloma</h2>
+        <p class="sec-intro">Cada nombre evoca el símbolo de la paloma —visión elevada, precisión, libertad y elegancia— adaptado al universo de la inversión inmobiliaria premium.</p>
+
+        <div class="names-grid">
+            <div class="card">
+                <div class="card-num">01</div>
+                <div class="card-name">Volara Capital</div>
+                <div class="card-body">Del italiano <em>volare</em> (volar). Evoca movimiento ascendente, ambición y capital en constante crecimiento. Suena internacional, moderno y financiero.</div>
+            </div>
+            <div class="card">
+                <div class="card-num">02</div>
+                <div class="card-name">Palvista Investments</div>
+                <div class="card-body">Fusión de <em>Paloma</em> + <em>vista</em>. Visión estratégica desde las alturas. Transmite perspectiva privilegiada sobre el mercado inmobiliario.</div>
+            </div>
+            <div class="card">
+                <div class="card-num">03</div>
+                <div class="card-name">Aerie Properties</div>
+                <div class="card-body"><em>Aerie</em>: nido de águila en la cima. Lugar de poder, altura y construcción estratégica del patrimonio. Elegante y fácilmente pronunciable en cualquier idioma.</div>
+            </div>
+            <div class="card">
+                <div class="card-num">04</div>
+                <div class="card-name">Plume Estate</div>
+                <div class="card-body">La pluma es símbolo de ligereza, precisión y escritura del destino. <em>Plume</em> en francés añade elegancia europea y distinción de marca premium.</div>
+            </div>
+            <div class="card">
+                <div class="card-num">05</div>
+                <div class="card-name">Colombe Capital</div>
+                <div class="card-body"><em>Colombe</em> es paloma en francés. Sofisticación francesa, mercado internacional. Comunica paz con prosperidad, ideal para inversores conservadores de alta exigencia.</div>
+            </div>
+            <div class="card">
+                <div class="card-num">06</div>
+                <div class="card-name">Crest & Co. Realty</div>
+                <div class="card-body"><em>Crest</em>: cresta, cima, escudo heráldico. Evoca herencia, solidez y liderazgo. El escudo del ave rapaz conecta con Paloma sin mencionarla explícitamente.</div>
+            </div>
+            <div class="card">
+                <div class="card-num">07</div>
+                <div class="card-name">Zenith Property Group</div>
+                <div class="card-body">El cénit es el punto más alto del cielo sobre el observador. Metáfora perfecta de visión, cumbre del mercado y retornos máximos. Serio, internacional y memorable.</div>
+            </div>
+            <div class="card">
+                <div class="card-num">08</div>
+                <div class="card-name">Volare & Partners</div>
+                <div class="card-body">Más directo y emocional. El verbo <em>volar</em> en italiano conecta aspiración con acción. Ideal si Paloma quiere asociar su nombre de forma sutil al concepto de vuelo.</div>
+            </div>
+            <div class="card">
+                <div class="card-num">09</div>
+                <div class="card-name">Whitewing Capital</div>
+                <div class="card-body">Ala blanca — pureza, movimiento y precisión. Extremadamente visual, fácil de iconografiar. Transmite confianza e integridad, valores clave para captar inversores.</div>
+            </div>
+            <div class="card">
+                <div class="card-num">10</div>
+                <div class="card-name">Palma Realty Group</div>
+                <div class="card-body">Juego entre <em>Paloma</em> y <em>palma</em> (victoria, triunfo). También evoca mediterráneo, solidez y un liderazgo femenino poderoso. Nombre fácil, memorable y elegante.</div>
+            </div>
+        </div>
+
+        <!-- Recommendation -->
+        <div style="margin-top:40px;padding:32px;background:var(--ink);border-radius:8px;color:#fff;">
+            <div class="sec-label" style="color:var(--gold-l);">Recomendación</div>
+            <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;margin-bottom:12px;color:#fff;">Top 3 recomendados para el mercado inversor español e internacional:</p>
+            <p style="font-size:.93rem;color:rgba(255,255,255,.7);line-height:1.8;">
+                <strong style="color:var(--gold-l);">1. Colombe Capital</strong> — elegancia francesa, mercado internacional, conexión directa con paloma.<br>
+                <strong style="color:var(--gold-l);">2. Volara Capital</strong> — moderno, dinámico, suena financiero y aspiracional.<br>
+                <strong style="color:var(--gold-l);">3. Whitewing Capital</strong> — visual, iconografiable, transmite pureza y confianza.
+            </p>
+        </div>
+    </section>
+
+    <!-- ══════════ 2. SLOGANS ══════════ -->
+    <section class="section" id="slogans">
+        <span class="sec-label">02 · Copywriting</span>
+        <h2 class="sec-title">10 Slogans para Inversores</h2>
+        <p class="sec-intro">Cada slogan está diseñado para comunicar seguridad, retorno y visión estratégica. Tono profesional, sin hipérboles, con impacto directo.</p>
+
+        <div>
+            <div class="slogan-item">
+                <span class="slogan-n">01</span>
+                <div>
+                    <div class="slogan-text">Your capital deserves altitude.</div>
+                    <div class="slogan-note">Inglés aspiracional. Conecta capital con vuelo. Funciona en mercados internacionales.</div>
+                </div>
+            </div>
+            <div class="slogan-item">
+                <span class="slogan-n">02</span>
+                <div>
+                    <div class="slogan-text">Invertimos con visión. Tú obtienes los resultados.</div>
+                    <div class="slogan-note">Claro, directo, centrado en el beneficio del inversor. Sin promesas vacías.</div>
+                </div>
+            </div>
+            <div class="slogan-item">
+                <span class="slogan-n">03</span>
+                <div>
+                    <div class="slogan-text">Donde otros ven un inmueble, nosotros vemos una oportunidad.</div>
+                    <div class="slogan-note">Posiciona la marca como experta en identificar valor oculto. Credibilidad inmediata.</div>
+                </div>
+            </div>
+            <div class="slogan-item">
+                <span class="slogan-n">04</span>
+                <div>
+                    <div class="slogan-text">Capital seguro. Retornos sólidos. Sin excepciones.</div>
+                    <div class="slogan-note">Tono contundente. Transmite certeza y responsabilidad. Ideal para inversores conservadores.</div>
+                </div>
+            </div>
+            <div class="slogan-item">
+                <span class="slogan-n">05</span>
+                <div>
+                    <div class="slogan-text">Real estate transformado. Rentabilidad comprobada.</div>
+                    <div class="slogan-note">Bilingüe. Describe exactamente el modelo de negocio con autoridad.</div>
+                </div>
+            </div>
+            <div class="slogan-item">
+                <span class="slogan-n">06</span>
+                <div>
+                    <div class="slogan-text">La elegancia de invertir bien.</div>
+                    <div class="slogan-note">Corto, memorable, posiciona la marca en el segmento premium. Conecta con el perfil de inversor sofisticado.</div>
+                </div>
+            </div>
+            <div class="slogan-item">
+                <span class="slogan-n">07</span>
+                <div>
+                    <div class="slogan-text">Propiedad con propósito. Inversión con visión.</div>
+                    <div class="slogan-note">Paralelismo elegante. Resuena con inversores que buscan significado además de retorno.</div>
+                </div>
+            </div>
+            <div class="slogan-item">
+                <span class="slogan-n">08</span>
+                <div>
+                    <div class="slogan-text">Construimos valor. Tú construyes patrimonio.</div>
+                    <div class="slogan-note">Divide los roles con claridad. La marca trabaja, el inversor gana. Simple y poderoso.</div>
+                </div>
+            </div>
+            <div class="slogan-item">
+                <span class="slogan-n">09</span>
+                <div>
+                    <div class="slogan-text">Cada propiedad, una decisión estratégica.</div>
+                    <div class="slogan-note">Posiciona la marca como chess player, no como especulador. Genera confianza intelectual.</div>
+                </div>
+            </div>
+            <div class="slogan-item">
+                <span class="slogan-n">10</span>
+                <div>
+                    <div class="slogan-text">Vemos el futuro del inmueble antes de comprarlo.</div>
+                    <div class="slogan-note">Diferenciador clave. Habla de anticipación, análisis profundo y ventaja competitiva.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ 3. BRAND STORY ══════════ -->
+    <section class="section" id="story">
+        <span class="sec-label">03 · Brand Story</span>
+        <h2 class="sec-title">La Historia de la Marca</h2>
+
+        <div class="story-wrap">
+            <div class="story-img"></div>
+            <div class="story-text">
+                <blockquote>
+                    "Siempre vi lo que nadie más veía. Un edificio descuidado era, para mí, una historia a punto de reescribirse."
+                </blockquote>
+                <p>Paloma no llegó al mundo inmobiliario por accidente. Llegó con la convicción de que cada propiedad olvidada esconde un potencial que pocos tienen la capacidad —o la valentía— de transformar.</p>
+                <p>Con años de experiencia analizando mercados, negociando condiciones y dirigiendo reformas con criterio estratégico, Paloma construyó un método que convierte inmuebles infravalorados en activos de alto rendimiento.</p>
+                <p>Pero lo que realmente distingue a Paloma no es solo el resultado. Es la manera en que opera: con transparencia absoluta, respeto por cada euro invertido y un compromiso personal con cada socio inversor.</p>
+                <p>Hoy, su empresa es el reflejo de una visión clara: que invertir en bienes raíces no debería ser opaco, complicado ni reservado para unos pocos. Su misión es democratizar el acceso a operaciones inmobiliarias rentables con la misma exigencia y elegancia que ella aplica a cada proyecto.</p>
+                <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink);margin-top:20px;">
+                    <em>Invertir con Paloma no es una transacción. Es una alianza.</em>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ 4. BRAND PERSONALITY ══════════ -->
+    <section class="section" id="personality">
+        <span class="sec-label">04 · Brand Personality</span>
+        <h2 class="sec-title">6 Atributos de Marca</h2>
+        <p class="sec-intro">La personalidad de marca define cómo se comunica, cómo se percibe y qué emociones genera en cada punto de contacto con el inversor.</p>
+
+        <div class="grid-3">
+            <div class="attr-card">
+                <div class="attr-icon">🎯</div>
+                <div class="attr-name">Precisa</div>
+                <div class="attr-body">Cada decisión está respaldada por datos, análisis de mercado y criterio experto. No hay improvisación. La marca comunica con exactitud y nunca promete lo que no puede demostrar.</div>
+            </div>
+            <div class="attr-card">
+                <div class="attr-icon">🔮</div>
+                <div class="attr-name">Visionaria</div>
+                <div class="attr-body">Ve potencial donde otros ven riesgo. Esta visión se refleja en el tono aspiracional de los contenidos, en la narrativa de proyectos y en la propuesta de valor a inversores.</div>
+            </div>
+            <div class="attr-card">
+                <div class="attr-icon">🛡️</div>
+                <div class="attr-name">Íntegra</div>
+                <div class="attr-body">Transparencia total en cada operación. Los inversores reciben información real, no solo buenos datos. La integridad es el activo más valioso de la marca.</div>
+            </div>
+            <div class="attr-card">
+                <div class="attr-icon">💎</div>
+                <div class="attr-name">Elegante</div>
+                <div class="attr-body">El diseño, la comunicación y la experiencia del inversor son impecables. No hay excesos visuales ni lenguaje agresivo. Todo respira calidad y criterio estético.</div>
+            </div>
+            <div class="attr-card">
+                <div class="attr-icon">🤝</div>
+                <div class="attr-name">Cercana</div>
+                <div class="attr-body">A pesar del posicionamiento premium, Paloma lidera con cercanía real. El inversor siempre tiene acceso directo, respuesta rápida y trato personalizado. No hay burocracia de distancia.</div>
+            </div>
+            <div class="attr-card">
+                <div class="attr-icon">📈</div>
+                <div class="attr-name">Orientada a Resultados</div>
+                <div class="attr-body">El éxito se mide en rentabilidad real y en relaciones que perduran. La marca no vende sueños: entrega operaciones con retornos documentados y trayectoria probada.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ 5. VISUAL IDENTITY ══════════ -->
+    <section class="section" id="visual">
+        <span class="sec-label">05 · Identidad Visual</span>
+        <h2 class="sec-title">Paletas de Color &amp; Tipografía</h2>
+
+        <!-- Palettes -->
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:32px;">Paletas de Color</h3>
+
+        <!-- Palette 1 -->
+        <div class="palette">
+            <div class="palette-name">Paleta A — "Oro Clásico" <span style="color:var(--gold);font-weight:400;">(Recomendada)</span></div>
+            <div class="swatches">
+                <div class="swatch" style="background:#0D0D0D;color:#fff;">#0D0D0D<br>Obsidiana</div>
+                <div class="swatch" style="background:#D4AF37;color:#000;">#D4AF37<br>Oro Real</div>
+                <div class="swatch" style="background:#FAF7F2;color:#333;">#FAF7F2<br>Crema</div>
+                <div class="swatch" style="background:#6B6B6B;color:#fff;">#6B6B6B<br>Grafito</div>
+                <div class="swatch" style="background:#FFFFFF;color:#333;border:1px solid #eee;">#FFFFFF<br>Blanco</div>
+            </div>
+            <div class="palette-desc">Clásico, atemporal y confiable. El negro transmite autoridad, el dorado distingue la marca en el segmento premium, el crema aporta calidez orgánica para no resultar frío. Ideal para el mercado inversor conservador de alto patrimonio.</div>
+        </div>
+
+        <!-- Palette 2 -->
+        <div class="palette">
+            <div class="palette-name">Paleta B — "Azul Medianoche"</div>
+            <div class="swatches">
+                <div class="swatch" style="background:#0F1F3D;color:#fff;">#0F1F3D<br>Medianoche</div>
+                <div class="swatch" style="background:#C9A84C;color:#000;">#C9A84C<br>Dorado Cálido</div>
+                <div class="swatch" style="background:#E8EEF7;color:#333;">#E8EEF7<br>Hielo</div>
+                <div class="swatch" style="background:#8B9BBF;color:#fff;">#8B9BBF<br>Acero Azul</div>
+                <div class="swatch" style="background:#FFFFFF;color:#333;border:1px solid #eee;">#FFFFFF<br>Blanco</div>
+            </div>
+            <div class="palette-desc">Corporativa y financiera. El azul marino profundo proyecta estabilidad institucional. Funciona especialmente bien para presentaciones de inversores y documentación formal. Muy legible en digital.</div>
+        </div>
+
+        <!-- Palette 3 -->
+        <div class="palette">
+            <div class="palette-name">Paleta C — "Marfil Contemporáneo"</div>
+            <div class="swatches">
+                <div class="swatch" style="background:#1C1C1E;color:#fff;">#1C1C1E<br>Negro Suave</div>
+                <div class="swatch" style="background:#B8960C;color:#fff;">#B8960C<br>Oro Oscuro</div>
+                <div class="swatch" style="background:#F5F0E8;color:#333;">#F5F0E8<br>Marfil</div>
+                <div class="swatch" style="background:#C4B49A;color:#333;">#C4B49A<br>Arena</div>
+                <div class="swatch" style="background:#4A4A4A;color:#fff;">#4A4A4A<br>Carbón</div>
+            </div>
+            <div class="palette-desc">La opción más editorial y diferenciada. Evoca revistas de arquitectura y diseño de interiores de lujo. Ideal si Paloma quiere un posicionamiento lifestyle además de financiero, atrayendo a inversores con sensibilidad estética.</div>
+        </div>
+
+        <!-- Typography -->
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin:56px 0 32px;">Combinaciones Tipográficas</h3>
+
+        <div class="typo-pair">
+            <div class="typo-tag">Combinación A · Recomendada — Lujo Editorial</div>
+            <div class="typo-heading-ex" style="font-family:'Cormorant Garamond',serif;font-weight:600;">Cormorant Garamond — Headings</div>
+            <div class="typo-body-ex" style="font-family:'Inter',sans-serif;">Inter Regular — Body text. Legible, neutral y moderno. Funciona perfectamente en pantalla y en impresión. La combinación serif + sans-serif crea jerarquía visual elegante con contraste de temperatura tipográfica.</div>
+            <div class="typo-meta" style="color:var(--gray);font-size:.75rem;margin-top:10px;">Google Fonts · Uso libre · Excelente en web y PDF</div>
+        </div>
+
+        <div class="typo-pair">
+            <div class="typo-tag">Combinación B · Corporativa Moderna</div>
+            <div class="typo-heading-ex" style="font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:-1px;">Montserrat Bold — Headings</div>
+            <div class="typo-body-ex" style="font-family:'Inter',sans-serif;font-weight:300;">Inter Light — Body text. Combinación 100% sans-serif para un look más contemporáneo y tecnológico. Transmite eficiencia y modernidad. Ideal si el posicionamiento busca innovación financiera.</div>
+            <div class="typo-meta" style="color:var(--gray);font-size:.75rem;margin-top:10px;">Google Fonts · Alta legibilidad · Funciona en displays grandes</div>
+        </div>
+
+        <div class="typo-pair">
+            <div class="typo-tag">Combinación C · Clásico Premium</div>
+            <div class="typo-heading-ex" style="font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;">Cormorant Garamond Light Italic — Display</div>
+            <div class="typo-body-ex" style="font-family:'Montserrat',sans-serif;font-weight:400;">Montserrat Regular — Body. Pairing más sofisticado y editorial. El italic en display headings crea una firma visual única e inconfundible. Para marcas que quieran distinguirse visualmente al primer golpe de vista.</div>
+            <div class="typo-meta" style="color:var(--gray);font-size:.75rem;margin-top:10px;">Google Fonts · Carácter fuerte · Mejor en piezas premium y long-form</div>
+        </div>
+
+        <!-- Visual Style Description -->
+        <div style="margin-top:48px;background:var(--ink);color:#fff;border-radius:8px;padding:40px;">
+            <span class="sec-label" style="color:var(--gold-l);">Estilo Visual General</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:20px;">
+                <div>
+                    <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold-l);margin-bottom:10px;">Formas e Iconografía</h4>
+                    <p style="font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.8;">Geometría limpia: ángulos de 45°, líneas finas doradas como separadores, uso estratégico del espacio en blanco. Sin redondeos excesivos. La forma de la paloma o el ala se usa con extrema sobriedad: solo en el logo y en detalles de alta visibilidad.</p>
+                </div>
+                <div>
+                    <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold-l);margin-bottom:10px;">Fotografía e Imágenes</h4>
+                    <p style="font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.8;">Arquitectura de calidad, interiores reformados, vistas urbanas aéreas. Siempre con tratamiento de color cálido-neutro. Sin stock genérico. Las fotos de propiedades son el hero visual de la marca: deben mostrar la transformación (antes/después) con estética editorial.</p>
+                </div>
+                <div>
+                    <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold-l);margin-bottom:10px;">Ritmo Visual</h4>
+                    <p style="font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.8;">Layouts asimétricos pero equilibrados. Mucho espacio en blanco. Nunca dos elementos compitiendo. La línea dorada fina es el hilo conductor que une todas las piezas de comunicación, desde la web hasta la tarjeta de presentación.</p>
+                </div>
+                <div>
+                    <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold-l);margin-bottom:10px;">Textura y Materia</h4>
+                    <p style="font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.8;">En piezas físicas: papel de alta gramaje con acabado mate o micro-gofrado. Foiling dorado en el logo. La textura comunica antes de que se lea una sola palabra. En digital: gradientes sutiles, no planos absolutos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ 6. LOGO CONCEPTS ══════════ -->
+    <section class="section" id="logo">
+        <span class="sec-label">06 · Logo Concepts</span>
+        <h2 class="sec-title">5 Conceptos de Logo</h2>
+        <p class="sec-intro">Cada concepto describe visualmente el logotipo, su construcción simbólica y su idoneidad para el mercado de inversión inmobiliaria.</p>
+
+        <div class="grid-3" style="gap:20px;">
+            <div class="logo-card">
+                <div class="logo-visual">🕊️</div>
+                <div class="logo-body">
+                    <div class="logo-name">01 — La Paloma Geométrica</div>
+                    <div class="logo-desc">Una paloma estilizada construida solo con líneas rectas y triángulos. Minimalismo absoluto, geometría precisa. El cuerpo del ave se convierte en un rombo con un ala que asciende en diagonal. Solo dorado sobre negro.</div>
+                    <div class="logo-why">Funciona porque: iconografiable, escalable, atemporal. La geometría comunica precisión y rigor financiero.</div>
+                </div>
+            </div>
+            <div class="logo-card">
+                <div class="logo-visual" style="font-size:4rem;font-family:'Cormorant Garamond',serif;font-weight:300;color:var(--gold-l);letter-spacing:-4px;">P̶</div>
+                <div class="logo-body">
+                    <div class="logo-name">02 — Monograma con Ala</div>
+                    <div class="logo-desc">La letra "P" mayúscula de Paloma, con el trazo superior convertido en un ala estilizada que se extiende hacia la derecha. Tipografía serif de trazo fino. La "P" sola como símbolo, el nombre completo en Cormorant debajo.</div>
+                    <div class="logo-why">Funciona porque: la inicial crea marca personal inequívoca. Elegante como firma personal de alta dirección.</div>
+                </div>
+            </div>
+            <div class="logo-card">
+                <div class="logo-visual">🏛️</div>
+                <div class="logo-body">
+                    <div class="logo-name">03 — Arco &amp; Vuelo</div>
+                    <div class="logo-desc">Un arco arquitectónico clásico (semicírculo de línea dorada fina) con una silueta de paloma en vuelo atravesándolo. La paloma sale del arco hacia arriba-derecha. Metáfora: la propiedad como punto de partida del ascenso patrimonial.</div>
+                    <div class="logo-why">Funciona porque: une perfectamente el mundo inmobiliario (arco arquitectónico) con el símbolo de la dueña.</div>
+                </div>
+            </div>
+            <div class="logo-card">
+                <div class="logo-visual" style="font-size:3.5rem;font-family:'Cormorant Garamond',serif;color:var(--gold-l);font-style:italic;font-weight:300;">Paloma</div>
+                <div class="logo-body">
+                    <div class="logo-name">04 — Wordmark Editorial</div>
+                    <div class="logo-desc">El nombre "Paloma" en Cormorant Garamond italic light, en un único tono dorado. Debajo, "Capital" o "Properties" en Inter Light espaciado en caps. Una línea fina dorada horizontal separa ambas palabras. Sin icono.</div>
+                    <div class="logo-why">Funciona porque: hace de la propia firma personal la marca. Máxima elegancia, mínima complejidad. Como los grandes estudios de moda.</div>
+                </div>
+            </div>
+            <div class="logo-card">
+                <div class="logo-visual">◈</div>
+                <div class="logo-body">
+                    <div class="logo-name">05 — Diamante con Pluma</div>
+                    <div class="logo-desc">Un rombo (diamante) construido con cuatro líneas finas doradas. En el interior, una pluma (feather) vertical minimalista. El diamante evoca valor, inversión y precisión. La pluma conecta con la paloma y con escribir/construir el futuro.</div>
+                    <div class="logo-why">Funciona porque: doble simbolismo (diamante = valor financiero; pluma = paloma + firma personal). Muy iconografiable en stamps y sellos de documento.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════ 7. MESSAGING ══════════ -->
+    <section class="section" id="messaging">
+        <span class="sec-label">07 · Investor Messaging</span>
+        <h2 class="sec-title">Mensajes Clave para Inversores</h2>
+
+        <div class="msg-block">
+            <h4>Propuesta de Valor</h4>
+            <p>Ofrecemos participación en operaciones inmobiliarias de compra–reforma–venta seleccionadas con criterio experto, con retornos históricos superiores al 15% neto en ciclos de 6 a 12 meses, respaldadas por activos reales y documentadas con transparencia total desde el primer euro.</p>
+        </div>
+
+        <div class="msg-block">
+            <h4>Beneficios para el Inversor</h4>
+            <ul>
+                <li>Capital invertido en un activo tangible con valor intrínseco</li>
+                <li>Retornos predecibles en plazos cortos y definidos</li>
+                <li>Gestión profesional completa sin carga operativa para el inversor</li>
+                <li>Acceso a operaciones pre-mercado no disponibles al público general</li>
+                <li>Informes periódicos, documentación legal y transparencia absoluta</li>
+                <li>Relación directa con la directora del proyecto en todo momento</li>
+            </ul>
+        </div>
+
+        <div class="msg-block">
+            <h4>Diferenciadores de Marca</h4>
+            <ul>
+                <li>Liderazgo personal y visible: Paloma es la cara y la firma de cada operación</li>
+                <li>Trayectoria documentada: cada proyecto pasado está disponible para auditoría del inversor</li>
+                <li>Criterio estético + financiero: las reformas no solo son rentables, son hermosas y vendibles</li>
+                <li>Sin intermediarios: el inversor trabaja directamente con quien toma las decisiones</li>
+                <li>Selección rigurosa: rechazamos más operaciones de las que aceptamos</li>
+            </ul>
+        </div>
+
+        <div class="msg-block">
+            <h4>Tono de Comunicación</h4>
+            <p>Profesional sin ser frío. Confiado sin ser arrogante. Cercano sin perder autoridad. Siempre basado en datos, nunca en emociones exaltadas. El tono de Paloma es el de una directora que sabe exactamente lo que hace y lo comunica con la seguridad de quien tiene trayectoria probada.</p>
+        </div>
+
+        <div class="msg-block">
+            <h4>Llamados a la Acción (CTAs)</h4>
+            <ul>
+                <li>Solicita información sobre el próximo proyecto</li>
+                <li>Habla directamente con Paloma — sin intermediarios</li>
+                <li>Accede al dossier completo de inversión</li>
+                <li>Únete a nuestra red de inversores seleccionados</li>
+                <li>Descubre el proyecto activo y su proyección de retorno</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ══════════ 8. BRAND APPLICATIONS ══════════ -->
+    <section class="section" id="applications">
+        <span class="sec-label">08 · Aplicaciones de Marca</span>
+        <h2 class="sec-title">La Marca en Cada Punto de Contacto</h2>
+
+        <div class="app-grid">
+            <div class="app-card">
+                <div class="app-img">
+                    <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80" alt="Página web" loading="lazy">
+                </div>
+                <div class="app-body">
+                    <div class="app-title">Página Web</div>
+                    <div class="app-desc">Landing page de una sola página con fondo oscuro (negro/navy), tipografía Cormorant para titulares en dorado, secciones amplias con mucho espacio en blanco. Fotografía de propiedades como protagonista. Formulario de captación de inversores elegante y sobrio.</div>
+                </div>
+            </div>
+            <div class="app-card">
+                <div class="app-img">
+                    <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=600&q=80" alt="Tarjetas de presentación" loading="lazy">
+                </div>
+                <div class="app-body">
+                    <div class="app-title">Tarjetas de Presentación</div>
+                    <div class="app-desc">Cartulina negra 600g con foiling dorado para el logo y el nombre de Paloma. Reverso en crema con datos de contacto en negro. Esquinas rectas. Sin excesos. La tarjeta sola ya comunica el nivel del negocio antes de abrir la boca.</div>
+                </div>
+            </div>
+            <div class="app-card">
+                <div class="app-img">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Presentaciones" loading="lazy">
+                </div>
+                <div class="app-body">
+                    <div class="app-title">Presentaciones para Inversores</div>
+                    <div class="app-desc">Deck en formato 16:9. Fondo negro con texto en blanco/dorado. Una idea por slide. Gráficos minimalistas en dorado. Fotografías de alta calidad a sangre. Cada diapositiva respira. Entregado en PDF protegido y en presentación en vivo con Keynote/PowerPoint.</div>
+                </div>
+            </div>
+            <div class="app-card">
+                <div class="app-img">
+                    <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&q=80" alt="Redes sociales" loading="lazy">
+                </div>
+                <div class="app-body">
+                    <div class="app-title">Redes Sociales</div>
+                    <div class="app-desc">Instagram y LinkedIn como canales principales. Contenido en 3 pilares: proyectos (antes/después), educación inversora (tips de mercado) y autoridad personal de Paloma (visión, criterio). Paleta de color consistente, tipografía fija, nunca filtros automáticos.</div>
+                </div>
+            </div>
+            <div class="app-card">
+                <div class="app-img">
+                    <img src="https://images.unsplash.com/photo-1560184897-502a475f7a0d?w=600&q=80" alt="Señalética" loading="lazy">
+                </div>
+                <div class="app-body">
+                    <div class="app-title">Señalética de Propiedades</div>
+                    <div class="app-desc">Cartel de obra en negro mate con logo dorado y "Proyecto en transformación · Paloma Capital". Valla exterior en aluminio dibond. En la entrega de llaves: carpeta premium con toda la documentación en papel de alta calidad. El cartel de venta es una pieza de comunicación en sí mismo.</div>
+                </div>
+            </div>
+            <div class="app-card">
+                <div class="app-img">
+                    <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=600&q=80" alt="Documentación" loading="lazy">
+                </div>
+                <div class="app-body">
+                    <div class="app-title">Documentación de Inversión</div>
+                    <div class="app-desc">Dossier de proyecto en PDF: portada con foto del inmueble, análisis financiero, planos de reforma, cronograma, proyección de retorno y estructura legal. Watermark sutil con el logo en cada página. Entregado solo tras NDA. La calidad del documento genera confianza antes de la firma.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div><!-- /page -->
+
+<!-- ══════════ FOOTER ══════════ -->
+<div style="background:var(--ink);padding:40px 24px;text-align:center;margin-top:0;">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold-l);margin-bottom:8px;">Brand Identity Book — Paloma Capital</p>
+    <p style="font-size:.8rem;color:rgba(255,255,255,.4);">Documento de uso interno · Elaborado por Creative Direction · 2025</p>
+</div>
+
+</body>
+</html>
